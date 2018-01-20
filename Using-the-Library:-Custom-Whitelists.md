@@ -47,6 +47,7 @@ Given the modified sample below
 
 the output is still `<a>Click Me</a>`, because while we have given a custom attribute, `href` is not included.
 
+## Checking Attributes for Scripts
 Another overload allows defining the attributes to be inspected for the presence of known scripting patterns. For example, the `href` attribute is typically used to define the target url of an `a` tag, but can also contain Javascript. The link is desirable, but the script is not. Telling MarkupSanity the list of attributes that should be inspected adds an additional check whenever these attributes are found.
 
     var myTags = new List<String>() { "a", "strong", "p" };
@@ -58,3 +59,6 @@ Another overload allows defining the attributes to be inspected for the presence
     Console.Writeline(cleanValue);
 
 The above example returns `<a href="www.google.com">Click Me</a><a>Click me too</a>`. The first `a` passes completely because the `href` is not a script, but the second `a` has its `href` removed because it contains a script.
+
+## A Warning
+Defining a custom attributes whitelist can bypass the removal of tags like `script` and event attributes like `onclick` if these are added to the whitelist. This gives the flexibility of providing exemptions for special cases where these are desired.
