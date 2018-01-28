@@ -22,6 +22,6 @@ In the application startup, add these values as shown
      MarkupSanity.Configure.SupplementalTags = new List<String>() { "myContainer" };
      MarkupSanity.Configure.SupplementalAttributes = new List<String>() { "myId" };
 
-Now anytime the SanitizeHtml() function is called without any parameters, these specials tags and attributes are allowed and shall no longer be stripped out.
+Now anytime the `SanitizeHtml()` function is called without any parameters, these specials tags and attributes are allowed and shall no longer be stripped out.
 
 **NOTE:** The Supplemental lists do not affect the custom whitelists as those lists should already contain the special values.
